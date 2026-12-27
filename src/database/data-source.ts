@@ -10,7 +10,8 @@ export default new DataSource({
   username: config.username,
   password: config.password,
   database: config.database,
-  entities: ['src/**/*.entity{.ts,.js}'],
-  migrations: ['src/database/migrations/*{.ts,.js}'],
+  entities: [import.meta.dirname + '/../**/*.entity.js'],
+  migrations: [import.meta.dirname + '/migrations/*.js'],
+
   synchronize: false,
 });
